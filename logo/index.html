@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celer · logo final para revisão</title>
+<link rel="icon" type="image/svg+xml" href="celer-favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#efe9e3;color:#211a15;font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:36px 24px 60px}
+h1{font-size:26px;margin:0 0 6px}
+.intro{color:#5d534b;max-width:780px;margin:0 0 28px}
+.bloco{background:#fff;border-radius:16px;padding:24px;margin-bottom:28px;box-shadow:0 1px 2px #0001}
+.bloco>header{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:36px;height:36px;border-radius:10px;background:#F27405;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.num.pend{background:#20140C}
+h2{margin:0;font-size:20px}
+.bloco>header p{margin:2px 0 0;color:#5d534b}
+h4{margin:22px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8a7f76}
+.revisao{margin:0;padding-left:20px;color:#3d342d} .revisao li{margin:4px 0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fundo{border-radius:12px;padding:30px 24px;display:grid;place-items:center;position:relative}
+.fundo img{width:100%;height:auto;display:block}
+.fundo.menor img{max-width:250px}
+.fundo .arq{position:absolute;left:12px;bottom:6px;font:11px ui-monospace,Consolas,monospace;opacity:.55}
+.claro{background:#FDF4ED;color:#20140C} .escuro{background:#20140C;color:#FDF4ED} .laranja{background:#F27405;color:#fff}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+figcaption{font-size:13px;color:#5d534b}
+.icones{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap}
+.antesdepois{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center}
+.antesdepois b{font-size:13px;color:#8a7f76;text-transform:uppercase;letter-spacing:.06em}
+.antesdepois .linha{display:flex;gap:18px;align-items:center}
+.antesdepois svg,.antesdepois img{display:block}
+.aba{display:flex;align-items:center;gap:8px;background:#f1ece7;border-radius:8px 8px 0 0;padding:7px 14px;font-size:12px;width:210px}
+.aba.esc{background:#35302c;color:#ddd}
+.aba img{width:16px;height:16px}
+
+/* menu lateral */
+.uso{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.nav{width:256px;height:470px;background:var(--b1);color:var(--tx);border:1px solid var(--b3);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+.ntopo{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-bottom:1px solid var(--b3)}
+.marca{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mico{display:grid;place-items:center;border-radius:8px;flex:none}
+.chev{opacity:.5}
+.nav ul{list-style:none;margin:0;padding:10px 8px;flex:1}
+.nav li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.nav li i{width:16px;height:16px;border-radius:4px;background:currentColor;opacity:.35}
+.nav li.ativo{background:color-mix(in oklab,var(--pr) 12%,transparent);color:var(--pr);font-weight:500}
+.nav li.ativo i{opacity:.8}
+.nrodape{border-top:1px solid var(--b3);padding:8px}
+.powered{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:6px 8px 10px}
+.powered span{font-size:11px;opacity:.55;white-space:nowrap}
+.powered img{width:100%;height:auto;display:block}
+.usuario{display:flex;align-items:center;gap:12px;padding:6px 8px}
+.usuario b{display:block;font-size:13px} .usuario small{display:block;font-size:12px;opacity:.6}
+.usuario .chev{margin-left:auto}
+.av{width:32px;height:32px;border-radius:50%;background:var(--pr);color:var(--prc);display:grid;place-items:center;font-weight:600;font-size:13px}
+
+/* login */
+.login{display:grid;grid-template-columns:5fr 7fr;height:500px;border-radius:12px;overflow:hidden;border:1px solid #0001}
+.painel{background:#20140C;color:#FDF4ED;padding:30px;display:flex;flex-direction:column}
+.painel h3{font-size:23px;line-height:1.25;font-weight:600;margin:0 0 18px}
+.lmeio{margin:auto 0}
+.painel ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-size:13px}
+.painel li{display:flex;align-items:center;gap:10px}
+.painel li i{width:28px;height:28px;border-radius:8px;flex:none;background:color-mix(in oklab,#FDF4ED 15%,transparent)}
+.lrodape{display:flex;flex-direction:column;gap:8px}
+.lrodape img{width:100%;height:auto;display:block}
+.pw{font-size:11px;opacity:.6;letter-spacing:.03em}
+.form{background:var(--b2);color:var(--tx);display:grid;place-items:center;padding:20px}
+.cartao{width:100%;max-width:300px;background:var(--b1);border:1px solid var(--b3);border-radius:14px;padding:24px}
+.cartao h5{margin:0;font-size:18px} .cartao p{margin:2px 0 16px;font-size:12px;opacity:.6}
+.campo{height:36px;border:1px solid var(--b3);border-radius:8px;margin-bottom:12px;background:var(--b1)}
+.rot{font-size:12px;font-weight:600;margin-bottom:4px}
+.botao{height:36px;border-radius:8px;background:var(--pr);color:var(--prc);display:grid;place-items:center;font-size:13px;font-weight:600;margin-top:4px}
+.cel{width:300px;height:560px;border-radius:24px;border:1px solid #0002;background:var(--b2);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:20px}
+.cel .cartao{max-width:none}
+.cel .poweredcel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cel .poweredcel span{font-size:11px;opacity:.55}
+.cel .poweredcel img{width:250px;height:auto;display:block}
+
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{text-align:left;padding:7px 10px;border-bottom:1px solid #eee5dd;vertical-align:top}
+th{color:#8a7f76;font-weight:600}
+code{font:12px ui-monospace,Consolas,monospace;background:#f4efea;padding:1px 5px;border-radius:5px}
+.rodape{color:#8a7f76;font-size:13px}
+.real{border-radius:12px;padding:24px 14px 10px;display:flex;gap:20px;align-items:center;position:relative}
+.real+.real{margin-top:6px}
+.real b{position:absolute;left:14px;top:6px;font-size:11px;font-weight:600;opacity:.7}
+.real img{display:block;height:auto;flex:none}
+.medidas{display:flex;gap:20px;margin:0 0 6px 14px;font-size:12px;color:#8a7f76}
+.medidas span:nth-child(1){width:224px} .medidas span:nth-child(2){width:300px}
+</style>
+</head>
+<body>
+<main>
+<h1>Celer · logo refeito do zero</h1>
+<p class="intro">Proposta 1, <b>Fiel ao modelo</b>, com o login <b>(b)</b>: painel marrom da Celer e logo nas cores originais.
+Este logo foi redesenhado do zero com retas e arcos exatos, sem converter imagem nem outro SVG. As medidas estão em <code>ESPECIFICACAO.md</code>, e todos os arquivos saem de <code>gerador/celer.py</code>.
+Esta página usa os próprios arquivos da pasta. O que aparece aqui é o que vai para o sistema e para a apresentação.</p>
+
+<section class="bloco">
+  <header><span class="num">✓</span><div><h2>O que mudou</h2>
+  <p>Comparado com a versão da pasta logoB, que passou por três conversões.</p></div></header>
+  <ul class="revisao">
+    <li><b>Desenho do zero:</b> o C, a lâmina, os rastros e as letras de CELER são retas e arcos de elipse. Tudo é inclinado 12° pela mesma conta. Topo e pé das letras ficam exatamente retos, sem as curvas de compensação da fonte, que viravam degraus rasos na tela.</li>
+    <li><b>Mesma forma:</b> sobrepondo o novo ao da logoB em 4×, o símbolo coincide. As letras só diferem nos cantos, onde as curvas da fonte viraram arcos exatos.</li>
+    <li><b>Barra de setas, igual à original:</b> mesmo desenho, mesmo passo e as mesmas 11 setas cheias e 5 vazias. A barra lisa ficou como opção do gerador.</li>
+    <li><b>Assinatura mais firme:</b> Montserrat SemiBold, com maiúscula 14% maior e na mesma largura de CELER. A Medium fina se desfazia em pixels.</li>
+    <li><b>Rastros:</b> a mesma folga de 8,8 entre cada rastro e o C. Antes, ela variava de um rastro para outro.</li>
+    <li><b>Ícones e favicon</b> saem do mesmo desenho, com os rastros mais curtos no ícone para o C ficar legível a 32 px.</li>
+  </ul>
+</section>
+
+<section class="bloco">
+  <header><span class="num">1</span><div><h2>Antes e depois, no tamanho real</h2>
+  <p>Sem ampliar: 224 px é o logo no rodapé do menu, 300 px no login do celular e 420 px no painel do login no computador.
+  Para julgar o serrilhado, olhe nesta página com zoom de 100%. Uma imagem ampliada pixel a pixel sempre parece serrilhada.</p></div></header>
+  <div class="medidas"><span>224 px · menu</span><span>300 px · celular</span><span>420 px · login no computador</span></div>
+    <div class="real claro"><b>Antes (logoB)</b><img src="propostas/proposta-1-claro-com-barra.svg" width="224" alt=""><img src="propostas/proposta-1-claro-com-barra.svg" width="300" alt=""><img src="propostas/proposta-1-claro-com-barra.svg" width="420" alt=""></div>
+    <div class="real claro"><b>Novo</b><img src="celer-claro-barra.svg" width="224" alt=""><img src="celer-claro-barra.svg" width="300" alt=""><img src="celer-claro-barra.svg" width="420" alt=""></div>
+  <div style="height:10px"></div>
+    <div class="real escuro"><b>Antes (logoB)</b><img src="propostas/proposta-1-escuro-com-barra.svg" width="224" alt=""><img src="propostas/proposta-1-escuro-com-barra.svg" width="300" alt=""><img src="propostas/proposta-1-escuro-com-barra.svg" width="420" alt=""></div>
+    <div class="real escuro"><b>Novo</b><img src="celer-escuro-barra.svg" width="224" alt=""><img src="celer-escuro-barra.svg" width="300" alt=""><img src="celer-escuro-barra.svg" width="420" alt=""></div>
+  <h4>Grande, para conferir o desenho</h4>
+  <div class="fundo claro" style="padding:24px 28px"><img src="celer-claro-barra.svg" alt="Celer Soluções e Tecnologia"></div>
+</section>
+
+<section class="bloco">
+  <header><span class="num">2</span><div><h2>Logo principal</h2>
+  <p>Com barra: capa da apresentação, login e todo "powered by". Sem barra: documentos e impressos. O branco é para fundo laranja ou foto.</p></div></header>
+  <h4>Com barra de carregamento</h4>
+  <div class="tres">
+    <div class="fundo claro"><img src="celer-claro-barra.svg" alt="Celer Soluções e Tecnologia"><span class="arq">celer-claro-barra.svg</span></div>
+    <div class="fundo escuro"><img src="celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia"><span class="arq">celer-escuro-barra.svg</span></div>
+    <div class="fundo laranja"><img src="celer-branco-barra.svg" alt="Celer Soluções e Tecnologia"><span class="arq">celer-branco-barra.svg</span></div>
+  </div>
+  <h4>Sem barra</h4>
+  <div class="tres">
+    <div class="fundo claro"><img src="celer-claro.svg" alt="Celer Soluções e Tecnologia"><span class="arq">celer-claro.svg</span></div>
+    <div class="fundo escuro"><img src="celer-escuro.svg" alt="Celer Soluções e Tecnologia"><span class="arq">celer-escuro.svg</span></div>
+    <div class="fundo laranja"><img src="celer-branco.svg" alt="Celer Soluções e Tecnologia"><span class="arq">celer-branco.svg</span></div>
+  </div>
+  <h4>Compacto: símbolo e CELER, sem a assinatura (reserva; nunca no "powered by" nem na apresentação)</h4>
+  <div class="tres">
+    <div class="fundo claro menor"><img src="celer-compacto-claro.svg" alt="Celer"><span class="arq">celer-compacto-claro.svg</span></div>
+    <div class="fundo escuro menor"><img src="celer-compacto-escuro.svg" alt="Celer"><span class="arq">celer-compacto-escuro.svg</span></div>
+    <div class="fundo laranja menor"><img src="celer-compacto-branco.svg" alt="Celer"><span class="arq">celer-compacto-branco.svg</span></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <header><span class="num">3</span><div><h2>Ícones e aba do navegador</h2>
+  <p>O ícone de app é para o atalho na tela inicial do celular. A aba do navegador usa o C sem rastros, que continua legível a 16 px.</p></div></header>
+  <h4>Ícone de app: 120 px e 32 px</h4>
+  <div class="icones">
+    <img src="celer-icone-escuro.svg" width="120" height="120" alt="Ícone escuro">
+    <img src="celer-icone-laranja.svg" width="120" height="120" alt="Ícone laranja">
+    <img src="celer-icone-escuro.svg" width="32" height="32" alt="">
+    <img src="celer-icone-laranja.svg" width="32" height="32" alt="">
+  </div>
+  <h4>Aba do navegador (16 px)</h4>
+  <div class="icones">
+    <figure><span class="aba"><img src="celer-favicon.svg" alt=""><span>Gestão de Despesas</span></span>
+      <span class="aba esc"><img src="celer-favicon.svg" alt=""><span>Gestão de Despesas</span></span>
+      <figcaption>celer-favicon.svg, no lugar do vite.svg de hoje</figcaption></figure>
+    <figure><img src="celer-favicon.svg" width="64" height="64" alt=""><figcaption>Ampliado</figcaption></figure>
+  </div>
+</section>
+
+<section class="bloco">
+  <header><span class="num">4</span><div><h2>No sistema: menu lateral</h2>
+  <p>"powered by" e o logo completo com barra no rodapé do menu aberto, na largura do menu e acima da conta. Com o menu recolhido, o rodapé some. O topo continua com a marca do produto, Gestão de Despesas.</p></div></header>
+  <div class="uso">
+    <div class="nav" style="--b1:oklch(99.5% 0.003 75);--b3:oklch(90% 0.012 65);--tx:oklch(25% 0.015 56);--pr:oklch(57.5% 0.17 51);--prc:#fff">
+      <div class="ntopo"><span class="marca"><span class="mico" style="background:oklch(57.5% 0.17 51);color:#fff;width:28px;height:28px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><b style="font-size:14px">Gestão de Despesas</b></span><span class="chev">«</span></div>
+      <ul><li><i></i>Meu Perfil</li><li class="ativo"><i></i>Viagens</li><li><i></i>Despesas</li><li><i></i>Adiantamentos / Reembolsos</li><li><i></i>Cotação de viagens</li><li><i></i>Dashboard de Status</li></ul>
+      <div class="nrodape">
+        <div class="powered"><span>powered by</span><img src="celer-claro-barra.svg" alt="Celer Soluções e Tecnologia"></div>
+        <div class="usuario"><span class="av">A</span><span><b>ANA.SILVA</b><small>Conta e tema</small></span><span class="chev">˄</span></div>
+      </div>
+    </div>
+    <div class="nav" style="--b1:oklch(21% 0.006 56.043);--b3:oklch(0% 0 0);--tx:oklch(84.955% 0 0);--pr:oklch(77.48% 0.204 60.62);--prc:oklch(19.693% 0.004 196.779)">
+      <div class="ntopo"><span class="marca"><span class="mico" style="background:oklch(77.48% 0.204 60.62);color:oklch(19.693% 0.004 196.779);width:28px;height:28px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><b style="font-size:14px">Gestão de Despesas</b></span><span class="chev">«</span></div>
+      <ul><li><i></i>Meu Perfil</li><li class="ativo"><i></i>Viagens</li><li><i></i>Despesas</li><li><i></i>Adiantamentos / Reembolsos</li><li><i></i>Cotação de viagens</li><li><i></i>Dashboard de Status</li></ul>
+      <div class="nrodape">
+        <div class="powered"><span>powered by</span><img src="celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia"></div>
+        <div class="usuario"><span class="av">A</span><span><b>ANA.SILVA</b><small>Conta e tema</small></span><span class="chev">˄</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <header><span class="num">5</span><div><h2>No sistema: login no computador (b)</h2>
+  <p>O painel marrom da Celer é o mesmo nos dois temas. A marca do produto fica no quadrado laranja, e o logo com barra vai no rodapé do painel.</p></div></header>
+  <h4>Tema claro</h4>
+  <div class="login" style="--b1:oklch(99.5% 0.003 75);--b2:oklch(96.5% 0.007 70);--b3:oklch(90% 0.012 65);--tx:oklch(25% 0.015 56);--pr:oklch(57.5% 0.17 51);--prc:#fff">
+    <aside class="painel">
+      <span class="marca"><span class="mico" style="background:#F27405;color:#fff;width:40px;height:40px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><b style="font-size:19px">Gestão de Despesas</b></span>
+      <div class="lmeio"><h3>Viagens, despesas e reembolsos em um só lugar.</h3>
+        <ul><li><i></i>Solicitação e cotação de viagens</li><li><i></i>Lançamento de despesas com comprovantes</li><li><i></i>Adiantamentos e reembolsos</li></ul></div>
+      <div class="lrodape"><span class="pw">powered by</span><img src="celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia"></div>
+    </aside>
+    <div class="form"><div class="cartao"><h5>Entrar</h5><p>Acesse com seu usuário e senha.</p>
+        <div class="rot">Usuário</div><div class="campo"></div><div class="rot">Senha</div><div class="campo"></div>
+        <div class="botao">Entrar</div></div></div>
+  </div>
+  <h4>Tema escuro</h4>
+  <div class="login" style="--b1:oklch(21% 0.006 56.043);--b2:oklch(14% 0.004 49.25);--b3:oklch(0% 0 0);--tx:oklch(84.955% 0 0);--pr:oklch(77.48% 0.204 60.62);--prc:oklch(19.693% 0.004 196.779)">
+    <aside class="painel">
+      <span class="marca"><span class="mico" style="background:#F27405;color:#fff;width:40px;height:40px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><b style="font-size:19px">Gestão de Despesas</b></span>
+      <div class="lmeio"><h3>Viagens, despesas e reembolsos em um só lugar.</h3>
+        <ul><li><i></i>Solicitação e cotação de viagens</li><li><i></i>Lançamento de despesas com comprovantes</li><li><i></i>Adiantamentos e reembolsos</li></ul></div>
+      <div class="lrodape"><span class="pw">powered by</span><img src="celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia"></div>
+    </aside>
+    <div class="form"><div class="cartao"><h5>Entrar</h5><p>Acesse com seu usuário e senha.</p>
+        <div class="rot">Usuário</div><div class="campo"></div><div class="rot">Senha</div><div class="campo"></div>
+        <div class="botao">Entrar</div></div></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <header><span class="num">6</span><div><h2>No sistema: login no celular</h2>
+  <p>Aprovado: "powered by" e o logo completo com barra abaixo do cartão de entrada, nas cores de cada tema.</p></div></header>
+  <div class="uso">
+    <div class="cel" style="--b1:oklch(99.5% 0.003 75);--b2:oklch(96.5% 0.007 70);--b3:oklch(90% 0.012 65);--tx:oklch(25% 0.015 56);--pr:oklch(57.5% 0.17 51);--prc:#fff">
+      <span class="marca"><span class="mico" style="background:oklch(57.5% 0.17 51);color:#fff;width:40px;height:40px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><b style="font-size:19px">Gestão de Despesas</b></span>
+      <div class="cartao"><h5>Entrar</h5><p>Acesse com seu usuário e senha.</p>
+        <div class="rot">Usuário</div><div class="campo"></div><div class="rot">Senha</div><div class="campo"></div>
+        <div class="botao">Entrar</div></div>
+      <div class="poweredcel"><span>powered by</span><img src="celer-claro-barra.svg" alt="Celer Soluções e Tecnologia"></div>
+    </div>
+    <div class="cel" style="--b1:oklch(21% 0.006 56.043);--b2:oklch(14% 0.004 49.25);--b3:oklch(0% 0 0);--tx:oklch(84.955% 0 0);--pr:oklch(77.48% 0.204 60.62);--prc:oklch(19.693% 0.004 196.779)">
+      <span class="marca"><span class="mico" style="background:oklch(77.48% 0.204 60.62);color:oklch(19.693% 0.004 196.779);width:40px;height:40px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><b style="font-size:19px">Gestão de Despesas</b></span>
+      <div class="cartao"><h5>Entrar</h5><p>Acesse com seu usuário e senha.</p>
+        <div class="rot">Usuário</div><div class="campo"></div><div class="rot">Senha</div><div class="campo"></div>
+        <div class="botao">Entrar</div></div>
+      <div class="poweredcel"><span>powered by</span><img src="celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <header><span class="num">7</span><div><h2>Arquivos</h2><p>Todos nesta pasta.</p></div></header>
+  <table>
+    <tr><th>Arquivo</th><th>Fundo</th><th>Onde entra</th></tr>
+    <tr><td><code>celer-claro-barra.svg</code></td><td>claro</td><td>capa e encerramento da apresentação; "powered by" no menu e no login do celular, tema claro</td></tr>
+    <tr><td><code>celer-escuro-barra.svg</code></td><td>escuro</td><td>painel do login no computador; "powered by" no menu e no login do celular, tema escuro</td></tr>
+    <tr><td><code>celer-branco-barra.svg</code></td><td>laranja ou foto</td><td>reserva</td></tr>
+    <tr><td><code>celer-claro.svg</code> · <code>celer-escuro.svg</code></td><td>claro · escuro</td><td>documentos e materiais impressos</td></tr>
+    <tr><td><code>celer-branco.svg</code></td><td>laranja ou foto</td><td>reserva</td></tr>
+    <tr><td><code>celer-compacto-claro.svg</code> · <code>celer-compacto-escuro.svg</code></td><td>claro · escuro</td><td>reserva</td></tr>
+    <tr><td><code>celer-compacto-branco.svg</code></td><td>laranja</td><td>reserva</td></tr>
+    <tr><td><code>celer-icone-escuro.svg</code> · <code>celer-icone-laranja.svg</code></td><td>próprio</td><td>atalho na tela inicial do celular</td></tr>
+    <tr><td><code>celer-favicon.svg</code></td><td>próprio</td><td>aba do navegador</td></tr>
+    <tr><td><code>ESPECIFICACAO.md</code></td><td>·</td><td>medidas, cores, regras de uso e como gerar de novo</td></tr>
+    <tr><td><code>gerador/celer.py</code></td><td>·</td><td>gera todos os SVGs acima; <code>--lisa</code> troca as setas pela barra lisa</td></tr>
+  </table>
+</section>
+
+<p class="rodape">As três propostas da pasta logoB estão em <code>propostas/</code>, para comparação. Depois da sua aprovação, essa pasta pode ser apagada.
+Só a assinatura vem de fonte: Montserrat SemiBold (licença OFL, livre para logo), recortada em <code>gerador/fontes/</code>. As letras de CELER são desenhadas pelo gerador.</p>
+</main>
+</body>
+</html>
