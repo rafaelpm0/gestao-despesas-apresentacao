@@ -6,7 +6,7 @@
     <title>Apresentação Gestão de Despesas</title>
     <meta
       name="claude:search"
-      content="Apresentação narrada do sistema Gestão de Despesas, da SideQuest. Abre com o mapa dos dois caminhos (com viagem ou despesa avulsa, sem viagem) que se encontram em despesas, financeiro e gestão, sobre a base da política da empresa. Segue em capítulos com narração, legenda, ilustrações animadas e trechos curtos da tela do sistema: introdução com a política e a hierarquia, política, dois caminhos e solicitação de viagem."
+      content="Apresentação narrada do sistema Gestão de Despesas, da Celer Soluções e Tecnologia. Abre com o mapa dos dois caminhos (com viagem ou despesa avulsa, sem viagem) que se encontram em despesas, financeiro e gestão, sobre a base da política da empresa. Segue em capítulos com narração, legenda, ilustrações animadas e trechos curtos da tela do sistema: introdução com a política e a hierarquia, política, dois caminhos e solicitação de viagem."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -90,27 +90,28 @@
         align-items: center;
         gap: 8px;
       }
-      .marca .nome {
-        font-weight: 600;
+      /* Logo da Celer (logo/celer-*.svg, feitos por logo/gerador/celer.py): a versão clara
+         ou a escura, conforme o tema da página */
+      .celer {
+        display: block;
+        height: auto;
       }
-      .marca b {
-        font-weight: 800;
+      .celer.esc {
+        display: none;
       }
-      .marca i {
-        width: 22px;
-        height: 22px;
-        border-radius: 7px;
-        background: currentColor;
-        display: grid;
-        place-items: center;
+      :root[data-theme="dark"] .celer.cla {
+        display: none;
       }
-      .marca i::after {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--chao);
-        box-shadow: 5px -5px 0 -2px var(--chao);
+      :root[data-theme="dark"] .celer.esc {
+        display: block;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .celer.cla {
+          display: none;
+        }
+        :root:not([data-theme="light"]) .celer.esc {
+          display: block;
+        }
       }
       [hidden] {
         display: none !important;
@@ -140,10 +141,10 @@
         flex-wrap: wrap;
       }
       .capa .marca {
-        color: var(--laranja);
+        gap: 12px;
       }
-      .capa .marca .nome {
-        color: var(--tinta);
+      .capa .marca .celer {
+        width: clamp(220px, 18vw, 260px);
       }
       .selo {
         font-size: 13px;
@@ -543,13 +544,9 @@
         gap: 14px;
         flex-wrap: wrap;
       }
-      .topo .marca {
-        color: var(--laranja);
-        font-size: 19px;
-      }
-      .topo .marca i::after {
-        background: var(--chao);
-        box-shadow: 5px -5px 0 -2px var(--chao);
+      /* no topo, o logo completo com barra, na largura mínima da marca (220 px) */
+      .topo .marca .celer {
+        width: 220px;
       }
       .topo .cap {
         color: var(--suave);
@@ -2869,7 +2866,7 @@
         grid-column: 3;
       }
 
-      /* Encerramento: SideQuest, do pedido ao pagamento */
+      /* Encerramento: Celer, do pedido ao pagamento */
       .a-fim {
         padding: 4cqw 6cqw;
         display: flex;
@@ -2887,27 +2884,8 @@
         font-size: 3.2cqw;
         letter-spacing: -0.02em;
       }
-      .a-fim .mf .nome {
-        font-weight: 600;
-      }
-      .a-fim .mf .nome b {
-        font-weight: 800;
-      }
-      .a-fim .mf i {
-        width: 3.4cqw;
-        height: 3.4cqw;
-        border-radius: 1cqw;
-        background: var(--tinta);
-        display: grid;
-        place-items: center;
-      }
-      .a-fim .mf i::after {
-        content: "";
-        width: 1.25cqw;
-        height: 1.25cqw;
-        border-radius: 50%;
-        background: var(--laranja);
-        box-shadow: 0.8cqw -0.8cqw 0 -0.3cqw var(--laranja);
+      .a-fim .mf .celer {
+        width: 26cqw;
       }
       .a-fim .mf small {
         display: inline;
@@ -3086,8 +3064,8 @@
           order: 1;
           gap: 2px 10px;
         }
-        .topo .marca {
-          font-size: 17px;
+        .topo .marca .celer {
+          width: 180px;
         }
         .topo .cap {
           order: 3;
@@ -3856,8 +3834,8 @@
     <section class="capa" id="capa">
       <header>
         <div class="marca">
-          <i></i><span class="nome">Side<b>Quest</b></span
-          ><span class="apresenta">apresenta</span>
+          <img class="celer cla" src="logo/celer-claro-barra.svg" alt="Celer Soluções e Tecnologia" /><img
+            class="celer esc" src="logo/celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia" /><span class="apresenta">apresenta</span>
         </div>
         <span class="selo" id="seloCapa">Introdução e 10 capítulos</span>
       </header>
@@ -3901,7 +3879,8 @@
     <section class="palco" id="palco" hidden>
       <div class="topo">
         <div class="marca">
-          <i></i><span class="nome">Side<b>Quest</b></span>
+          <img class="celer cla" src="logo/celer-claro-barra.svg" alt="Celer Soluções e Tecnologia" /><img
+            class="celer esc" src="logo/celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia" />
         </div>
         <div class="cap" id="capNome"></div>
         <nav>
@@ -3938,49 +3917,49 @@
           <div class="painel" id="painel">
             <!-- Introdução: um só sistema -->
             <div class="arte a-fluxo" id="arte-fluxo" data-cap="introducao">
-              <div class="prod" data-t="0.2">
+              <div class="prod" data-t="0.29">
                 <span class="logo"></span>
                 <div>
                   <b class="titulo-a">Gestão de Despesas</b
-                  ><small>por SideQuest</small>
+                  ><small>por Celer Soluções e Tecnologia</small>
                 </div>
               </div>
               <div class="tags">
-                <span class="tag" data-t="5.0" data-i="aviao">Viagens</span
-                ><span class="tag" data-t="5.6" data-i="despesas"
+                <span class="tag" data-t="6.48" data-i="aviao">Viagens</span
+                ><span class="tag" data-t="7.12" data-i="despesas"
                   >Gastos da empresa</span
                 >
               </div>
               <ol class="mods">
-                <li class="cx" data-t="3.0" data-luz="6.95">
+                <li class="cx" data-t="4.36" data-luz="8.54">
                   <span class="ico" data-i="solicitacao"></span>Solicitação
                 </li>
-                <li class="cx" data-t="3.3">
+                <li class="cx" data-t="4.68">
                   <span class="ico" data-i="aprovacao"></span>Aprovação
                 </li>
-                <li class="cx" data-t="3.6">
+                <li class="cx" data-t="5">
                   <span class="ico" data-i="cotacao"></span>Cotação e compra
                 </li>
-                <li class="cx" data-t="3.9">
+                <li class="cx" data-t="5.32">
                   <span class="ico" data-i="despesas"></span>Despesas
                 </li>
-                <li class="cx" data-t="4.2" data-luz="7.7">
+                <li class="cx" data-t="5.63" data-luz="9.38">
                   <span class="ico" data-i="financeiro"></span>Financeiro
                 </li>
-                <li class="cx" data-t="4.5">
+                <li class="cx" data-t="5.95">
                   <span class="ico" data-i="gestao"></span>Gestão
                 </li>
               </ol>
-              <div class="lt" data-t="6.8">
-                <span>Pedido</span><i><u data-luz="6.95"></u></i
+              <div class="lt" data-t="8.38">
+                <span>Pedido</span><i><u data-luz="8.54"></u></i
                 ><span>Pagamento</span>
               </div>
             </div>
 
             <!-- Introdução: a política -->
             <div class="arte a-pol" id="arte-pol" data-cap="introducao">
-              <div class="pilha" data-luz="17.46">
-                <div class="doc cx tras" data-t="17.46">
+              <div class="pilha" data-luz="18.42">
+                <div class="doc cx tras" data-t="18.42">
                   <header>
                     <span class="ico" data-i="escudo"></span
                     ><b class="titulo-a">Política Filial Sul</b
@@ -3990,39 +3969,39 @@
                   ><span class="ske" style="width: 64%"></span
                   ><span class="ske" style="width: 72%"></span>
                 </div>
-                <div class="doc cx frente" data-t="8.6">
+                <div class="doc cx frente" data-t="10.3">
                   <header>
                     <span class="ico" data-i="escudo"></span>
                     <div>
                       <b class="titulo-a">Política Corporativa</b
-                      ><small data-t="10.2"
+                      ><small data-t="11.8"
                         >O conjunto de regras da empresa</small
                       >
                     </div>
-                    <span class="tag emp" data-t="17.9">Empresa Modelo</span>
+                    <span class="tag emp" data-t="18.82">Empresa Modelo</span>
                   </header>
                   <ul>
-                    <li data-t="12.34">
+                    <li data-t="13.77">
                       <span class="ico" data-i="pessoas"></span>
                       <div>
                         <b>Cargos</b
                         ><small>Analista, Coordenador, Gerente e Diretor</small>
                       </div>
                     </li>
-                    <li data-t="13.1">
+                    <li data-t="14.55">
                       <span class="ico" data-i="dinheiro"></span>
                       <div>
                         <b>Limites de gasto</b
                         ><small>Por cargo, destino e moeda</small>
                       </div>
                     </li>
-                    <li data-t="14.49">
+                    <li data-t="15.9">
                       <span class="ico" data-i="aprovacao"></span>
                       <div>
                         <b>Aprovadores</b><small>Quem aprova cada etapa</small>
                       </div>
                     </li>
-                    <li data-t="15.74">
+                    <li data-t="16.87">
                       <span class="ico" data-i="cartao"></span>
                       <div>
                         <b>Formas de pagamento</b
@@ -4036,10 +4015,10 @@
 
             <!-- Introdução: a hierarquia -->
             <div class="arte a-hier" id="arte-hier" data-cap="introducao">
-              <div class="area ar-com" data-t="38.0">
+              <div class="area ar-com" data-t="38.35">
                 <span>Comercial</span>
               </div>
-              <div class="area ar-ope" data-t="38.0">
+              <div class="area ar-ope" data-t="38.35">
                 <span>Operacional</span>
               </div>
               <svg
@@ -4048,10 +4027,10 @@
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <path d="M50 25V31.5H19.5V38" data-t="20.5" />
-                <path d="M19.5 58V72" data-t="20.9" />
-                <path d="M50 31.5H80V38" data-t="36.7" />
-                <path d="M80 58V72" data-t="37.0" />
+                <path d="M50 25V31.5H19.5V38" data-t="21.17" />
+                <path d="M19.5 58V72" data-t="21.48" />
+                <path d="M50 31.5H80V38" data-t="37" />
+                <path d="M80 58V72" data-t="37.31" />
               </svg>
               <!-- os mesmos fios no arranjo do celular (duas colunas) -->
               <svg
@@ -4060,25 +4039,25 @@
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <path d="M24.75 23V41.9" data-t="20.5" />
-                <path d="M24.75 58.8V73" data-t="20.9" />
-                <path d="M24.75 34.5H75.25V41.9" data-t="36.7" />
-                <path d="M75.25 58.8V73" data-t="37.0" />
+                <path d="M24.75 23V41.9" data-t="21.17" />
+                <path d="M24.75 58.8V73" data-t="21.48" />
+                <path d="M24.75 34.5H75.25V41.9" data-t="37" />
+                <path d="M75.25 58.8V73" data-t="37.31" />
               </svg>
               <div
                 class="pes cx p-pm"
-                data-t="20.3"
-                data-luz="35.6 36.6"
+                data-t="21.01"
+                data-luz="35.7 36.9"
               >
                 <span class="av">PM</span>
                 <div>
                   <b>Paulo Mendes</b
                   ><span class="chips"
-                    ><span data-luz="23.5 25.5">Diretor</span
-                    ><span data-luz="24.4 25.5">Todas as áreas</span></span
+                    ><span data-luz="23.68 25.56">Diretor</span
+                    ><span data-luz="24.46 25.56">Todas as áreas</span></span
                   >
                 </div>
-                <span class="ok" data-t="36.0"
+                <span class="ok" data-t="36.08"
                   ><svg class="ic" viewBox="0 0 24 24">
                     <path d="m6 12.5 4 4 8-9" /></svg
                   >Aprova</span
@@ -4086,18 +4065,18 @@
               </div>
               <div
                 class="pes cx p-ra"
-                data-t="20.7"
-                data-luz="31.5 34.9"
+                data-t="21.32"
+                data-luz="31.67 35.03"
               >
                 <span class="av">RA</span>
                 <div>
                   <b>Ricardo Alves</b
                   ><span class="chips"
-                    ><span data-luz="23.5 25.5">Gerente</span
-                    ><span data-luz="24.4 25.5">Comercial</span></span
+                    ><span data-luz="23.68 25.56">Gerente</span
+                    ><span data-luz="24.46 25.56">Comercial</span></span
                   >
                 </div>
-                <span class="ok" data-t="32.2"
+                <span class="ok" data-t="32.38"
                   ><svg class="ic" viewBox="0 0 24 24">
                     <path d="m6 12.5 4 4 8-9" /></svg
                   >Aprova</span
@@ -4105,19 +4084,19 @@
               </div>
               <div
                 class="pes cx p-mc"
-                data-t="21.1"
-                data-luz="25.5 30.25"
+                data-t="21.64"
+                data-luz="25.56 30.39"
               >
                 <span class="av">MC</span>
                 <div>
                   <b>Marina Costa</b
                   ><span class="chips"
-                    ><span data-luz="23.5 25.5">Analista</span
-                    ><span data-luz="24.4 25.5">Comercial</span></span
+                    ><span data-luz="23.68 25.56">Analista</span
+                    ><span data-luz="24.46 25.56">Comercial</span></span
                   >
                 </div>
               </div>
-              <div class="pes cx p-gm" data-t="36.7">
+              <div class="pes cx p-gm" data-t="37">
                 <span class="av">GM</span>
                 <div>
                   <b>Gustavo Martins</b
@@ -4126,7 +4105,7 @@
                   >
                 </div>
               </div>
-              <div class="pes cx p-tr" data-t="37.0">
+              <div class="pes cx p-tr" data-t="37.31">
                 <span class="av">TR</span>
                 <div>
                   <b>Thiago Ribeiro</b
@@ -4135,19 +4114,19 @@
                   >
                 </div>
               </div>
-              <div class="define cx" data-t="25.6 30.25">
+              <div class="define cx" data-t="25.66 30.39">
                 <header>Cargo <b>Analista</b>: o que ele define</header>
-                <div class="lin" data-t="26.9">
+                <div class="lin" data-t="26.92">
                   <span>Pode pedir</span><b>Viagens e despesas</b>
                 </div>
-                <div class="lin" data-t="28.0">
+                <div class="lin" data-t="27.9">
                   <span>Pode gastar</span><b>Até o limite do cargo</b>
                 </div>
-                <div class="lin" data-t="29.2">
+                <div class="lin" data-t="29.24">
                   <span>Quem aprova</span><b>Gerente da área</b>
                 </div>
               </div>
-              <span class="regra" data-t="33.3"
+              <span class="regra" data-t="33.36"
                 ><svg class="ic" viewBox="0 0 24 24">
                   <path
                     d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"
@@ -4156,8 +4135,8 @@
               >
               <div
                 class="pedido"
-                data-t="30.25"
-                data-fases="30.8 34.9"
+                data-t="30.39"
+                data-fases="30.95 35.03"
                 data-fase="0"
               >
                 <span data-i="solicitacao"></span>Pedido de viagem
@@ -4779,14 +4758,14 @@
               id="arte-integra"
               data-cap="integracoes"
             >
-              <div class="hub cx" data-t="0.3">
+              <div class="hub cx" data-t="0.25">
                 <span class="logo"></span
                 ><b class="titulo-a">Gestão de Despesas</b
-                ><small data-t="1.8"
+                ><small data-t="1.53"
                   >Cada integração é ligada nos parâmetros do sistema</small
                 >
               </div>
-              <div class="sis esq cx" style="grid-row: 1" data-t="5">
+              <div class="sis esq cx" style="grid-row: 1" data-t="4.34">
                 <header>
                   <span class="ico" data-i="pessoas"></span>
                   <div>
@@ -4797,7 +4776,7 @@
                   >Dados bancários dos colaboradores para os pagamentos</small
                 >
               </div>
-              <div class="sis esq cx" style="grid-row: 2" data-t="5.7">
+              <div class="sis esq cx" style="grid-row: 2" data-t="5.02">
                 <header>
                   <span class="ico" data-i="predio"></span>
                   <div>
@@ -4809,7 +4788,7 @@
                   >Entrada com o usuário do ERP e a lista de empresas</small
                 >
               </div>
-              <div class="sis dir cx" style="grid-row: 1" data-t="6.8">
+              <div class="sis dir cx" style="grid-row: 1" data-t="6.01">
                 <header>
                   <span class="ico" data-i="mapa"></span>
                   <div>
@@ -4818,7 +4797,7 @@
                 </header>
                 <small>Distância da viagem calculada pelos endereços</small>
               </div>
-              <div class="sis dir cx" style="grid-row: 2" data-t="7.9">
+              <div class="sis dir cx" style="grid-row: 2" data-t="7.01">
                 <header>
                   <span class="ico" data-i="solicitacao"></span>
                   <div>
@@ -4832,35 +4811,36 @@
 
             <!-- Capítulo 10: encerramento (tempos estimados) -->
             <div class="arte a-fim" id="arte-fim" data-cap="integracoes">
-              <div class="mf" data-t="9.9">
-                <i></i><span class="nome">Side<b>Quest</b></span
-                ><small>apresentou</small>
+              <div class="mf" data-t="8.96">
+                <img class="celer cla" src="logo/celer-claro-barra.svg" alt="Celer Soluções e Tecnologia" /><img
+                  class="celer esc" src="logo/celer-escuro-barra.svg" alt="Celer Soluções e Tecnologia"
+                /><small>apresentou</small>
               </div>
-              <b class="titulo-a prod" data-t="10.3">Gestão de Despesas</b>
+              <b class="titulo-a prod" data-t="9.67">Gestão de Despesas</b>
               <ol>
-                <li data-t="10.9">
+                <li data-t="10.71">
                   <span class="ico" data-i="solicitacao"></span>Solicitação
                 </li>
-                <li data-t="11.2">
+                <li data-t="11.08">
                   <span class="ico" data-i="aprovacao"></span>Aprovação
                 </li>
-                <li data-t="11.5">
+                <li data-t="11.36">
                   <span class="ico" data-i="cotacao"></span>Cotação e compra
                 </li>
-                <li data-t="11.8">
+                <li data-t="11.64">
                   <span class="ico" data-i="despesas"></span>Despesas
                 </li>
-                <li data-t="12.1">
+                <li data-t="11.92">
                   <span class="ico" data-i="financeiro"></span>Financeiro
                 </li>
-                <li data-t="12.4">
+                <li data-t="12.2">
                   <span class="ico" data-i="gestao"></span>Gestão
                 </li>
               </ol>
-              <div class="base-f" data-t="12.9">
+              <div class="base-f" data-t="12.73">
                 <span data-i="escudo"></span>A política da empresa em cada passo
               </div>
-              <p class="frase" data-t="13.4">
+              <p class="frase" data-t="13.24">
                 Controle de ponta a ponta, do pedido ao pagamento.
               </p>
             </div>
@@ -5010,47 +4990,47 @@
             resumo:
               "O que é o Gestão de Despesas, o que é a política da empresa e como a hierarquia decide quem aprova.",
             audio: "audio/introducao.mp3",
-            dur: 40.24,
+            dur: 40.67,
             alicerce:
               "Política da empresa: cargos, limites de gasto, aprovadores e formas de pagamento",
             trilha: {
-              politica: [[8.57, 99]],
+              politica: [[10.27, 99]],
               acesos: [
-                [3.0, 8.57, 0],
-                [3.3, 8.57, 1],
-                [3.6, 8.57, 2],
-                [3.9, 8.57, 3],
-                [4.2, 8.57, 4],
-                [4.5, 8.57, 5],
+                [4.36, 10.27, 0],
+                [4.68, 10.27, 1],
+                [5, 10.27, 2],
+                [5.32, 10.27, 3],
+                [5.63, 10.27, 4],
+                [5.95, 10.27, 5],
               ],
             },
             legendas: [
-              [0, "A SideQuest apresenta o Gestão de Despesas:"],
+              [0, "A Celer Soluções e Tecnologia apresenta o Gestão de Despesas:"],
               [
-                2.98,
+                4.34,
                 "um só sistema para tudo o que envolve viagens e gastos da empresa, do pedido ao pagamento.",
               ],
               [
-                8.57,
+                10.27,
                 "Tudo parte da política, o conjunto de regras da empresa:",
               ],
               [
-                12.34,
+                13.77,
                 "cargos, limites de gasto, aprovadores e formas de pagamento.",
               ],
-              [17.46, "Cada empresa do grupo pode ter a sua."],
-              [20.04, "Dentro da política está a hierarquia."],
+              [18.42, "Cada empresa do grupo pode ter a sua."],
+              [20.81, "Dentro da política está a hierarquia."],
               [
-                22.94,
+                23.2,
                 "Cada pessoa tem um cargo e um setor, e o cargo define o que ela pode pedir,",
               ],
-              [27.96, "quanto pode gastar e quem aprova."],
+              [27.86, "quanto pode gastar e quem aprova."],
               [
-                30.25,
+                30.39,
                 "O pedido de uma analista vai para o gerente da área e, quando a política pede, sobe até a diretoria.",
               ],
               [
-                36.6,
+                36.9,
                 "Assim, cada um recebe apenas o que é da sua área e do seu nível.",
               ],
             ],
@@ -5063,28 +5043,28 @@
                   "Viagens e gastos da empresa no mesmo lugar, com as mesmas regras do começo ao fim.",
               },
               {
-                t: 8.57,
+                t: 10.27,
                 arte: "pol",
                 titulo: "Tudo parte da política",
                 apoio:
                   "A política é o conjunto de regras da empresa. Ela vale em todas as etapas e para todas as pessoas.",
               },
               {
-                t: 20.04,
+                t: 20.81,
                 arte: "hier",
                 titulo: "Dentro da política, a hierarquia",
                 apoio:
                   "Cada pessoa tem um cargo e um setor. É o cargo que define o que ela pode pedir, quanto pode gastar e quem aprova.",
               },
               {
-                t: 30.25,
+                t: 30.39,
                 arte: "hier",
                 titulo: "O pedido sobe pela hierarquia",
                 apoio:
                   "Primeiro o gerente da área. Quando a política pede, a aprovação continua até a diretoria.",
               },
               {
-                t: 36.6,
+                t: 36.9,
                 arte: "hier",
                 titulo: "Cada um recebe só o que é seu",
                 apoio:
@@ -6005,18 +5985,18 @@
             resumo:
               "Ligado aos sistemas que a empresa já usa, como Senior e TOTVS Consinco, além de mapas e consulta de CNPJ. Do pedido ao pagamento.",
             audio: "audio/integracao.mp3",
-            dur: 16.7,
+            dur: 16.55,
             alicerce:
               "Política da empresa: as mesmas regras do pedido ao pagamento",
             trilha: {
-              politica: [[12.9, 99]],
+              politica: [[12.73, 99]],
               acesos: [
-                [10.9, 99, 0],
-                [11.2, 99, 1],
-                [11.5, 99, 2],
-                [11.8, 99, 3],
-                [12.1, 99, 4],
-                [12.4, 99, 5],
+                [10.71, 99, 0],
+                [11.08, 99, 1],
+                [11.36, 99, 2],
+                [11.64, 99, 3],
+                [11.92, 99, 4],
+                [12.2, 99, 5],
               ],
             },
             legendas: [
@@ -6025,12 +6005,12 @@
                 "O Gestão de Despesas se integra aos sistemas que sua empresa já usa,",
               ],
               [
-                4.72,
+                4.07,
                 "como Senior e TOTVS Consinco, além de mapas e consulta de CNPJ.",
               ],
               [
-                9.74,
-                "SideQuest: controle de ponta a ponta, do pedido ao pagamento.",
+                8.67,
+                "Celer Soluções e Tecnologia: controle de ponta a ponta, do pedido ao pagamento.",
               ],
             ],
             cenas: [
@@ -6042,7 +6022,7 @@
                   "O RH, o ERP, os mapas e a consulta de CNPJ entram onde fazem falta: no pagamento, na entrada, no pedido de viagem e no cadastro.",
               },
               {
-                t: 9.74,
+                t: 8.67,
                 arte: "fim",
                 titulo: "Do pedido ao pagamento",
                 apoio:
@@ -6448,7 +6428,7 @@
             }, 1000);
           } else {
             $("#fimTexto").textContent =
-              "Gestão de Despesas, da SideQuest: viagens e gastos da empresa, do pedido ao pagamento, dentro das regras da sua empresa.";
+              "Gestão de Despesas, da Celer Soluções e Tecnologia: viagens e gastos da empresa, do pedido ao pagamento, dentro das regras da sua empresa.";
           }
           $("#sobreFim").hidden = false;
         }
